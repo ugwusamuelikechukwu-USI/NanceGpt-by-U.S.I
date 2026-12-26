@@ -1,0 +1,196 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated NanceGPT user preferences and avatar settings (no self-assigned roles).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "displayName": { "type": "string", "description": "User display name." },
+        "email": { "type": "string", "description": "Private user email." },
+        "photoUrl": { "type": "string", "description": "Optional profile avatar URL." },
+        "selectedAvatarId": { "type": "string", "enum": ["nancy_official", "elena_exec", "maya_creative", "private_upload"], "description": "Selected photorealistic avatar profile." },
+        "voiceSpeechRate": { "type": "number", "description": "TTS speech rate between 0.6 and 1.8." },
+        "voicePitch": { "type": "number", "description": "TTS pitch between 0.6 and 1.6." },
+        "preferredProvider": { "type": "string", "description": "Preferred AI routing profile." },
+        "dailyImageQuota": { "type": "integer", "description": "Configured daily free image quota (default 5)." },
+        "imagesUsedToday": { "type": "integer", "description": "Images generated on lastQuotaDate." },
+        "lastQuotaDate": { "type": "string", "description": "YYYY-MM-DD quota date key." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp written with FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp written with FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "displayName", "selectedAvatarId", "createdAt", "updatedAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Persistent Nancy conversation thread owned by a single user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "lastMessagePreview": { "type": "string" },
+        "messageCount": { "type": "integer" },
+        "activeTool": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "lastMessagePreview", "messageCount", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Single message inside a user's Nancy conversation.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "conversationId": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "model", "tool"] },
+        "text": { "type": "string" },
+        "toolName": { "type": "string" },
+        "toolStatus": { "type": "string" },
+        "providerUsed": { "type": "string" },
+        "memoryUsed": { "type": "string" },
+        "hasAttachment": { "type": "boolean" },
+        "attachmentLabel": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "conversationId", "role", "text", "createdAt"]
+    },
+    "MemoryEntry": {
+      "title": "MemoryEntry",
+      "description": "User-scoped long-term memory entry editable and deletable by its owner.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "content": { "type": "string" },
+        "category": { "type": "string", "enum": ["preference", "fact", "project", "pattern", "correction"] },
+        "source": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "content", "category", "source", "createdAt", "updatedAt"]
+    },
+    "AutomationTask": {
+      "title": "AutomationTask",
+      "description": "Natural-language task or automation rule with explicit approval gating.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "schedule": { "type": "string" },
+        "status": { "type": "string", "enum": ["active", "paused", "awaiting_approval", "completed"] },
+        "requiresApproval": { "type": "boolean" },
+        "lastRunNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "description", "schedule", "status", "requiresApproval", "createdAt", "updatedAt"]
+    },
+    "ClassroomLesson": {
+      "title": "ClassroomLesson",
+      "description": "Saved AI Classroom lesson with outline, teaching board notes, assessment, and score.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "topic": { "type": "string" },
+        "level": { "type": "string" },
+        "outline": { "type": "string" },
+        "boardContent": { "type": "string" },
+        "questionsSummary": { "type": "string" },
+        "score": { "type": "integer" },
+        "totalQuestions": { "type": "integer" },
+        "status": { "type": "string", "enum": ["in_progress", "completed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "topic", "level", "outline", "boardContent", "score", "totalQuestions", "status", "createdAt", "updatedAt"]
+    },
+    "CreativeJob": {
+      "title": "CreativeJob",
+      "description": "Creative studio and content planner job record with honest state tracking.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "jobType": { "type": "string", "enum": ["image", "video", "flyer", "resume", "document", "content_plan"] },
+        "prompt": { "type": "string" },
+        "style": { "type": "string" },
+        "aspectRatio": { "type": "string" },
+        "status": { "type": "string", "enum": ["queued", "processing", "completed", "failed", "cancelled"] },
+        "provider": { "type": "string" },
+        "outputSummary": { "type": "string" },
+        "errorMessage": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "jobType", "prompt", "status", "provider", "createdAt", "updatedAt"]
+    },
+    "ConnectedDevice": {
+      "title": "ConnectedDevice",
+      "description": "Smart-home or hardware integration record marked honestly with its connection status.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "room": { "type": "string" },
+        "protocol": { "type": "string", "enum": ["home_assistant", "esp32_s3", "mqtt", "bluetooth", "camera"] },
+        "endpointStatus": { "type": "string", "enum": ["awaiting_credentials", "awaiting_hardware", "offline", "connected"] },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "room", "protocol", "endpointStatus", "createdAt", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Execution history record for unified Nancy tool actions.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "action": { "type": "string" },
+        "toolName": { "type": "string" },
+        "outcome": { "type": "string", "enum": ["success", "awaiting_credentials", "denied", "error", "cancelled"] },
+        "details": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "action", "toolName", "outcome", "details", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "UserProfile" },
+      "description": "User profile and avatar/voice settings, strictly owner-isolated."
+    },
+    "/users/{userId}/conversations/{conversationId}": {
+      "schema": { "$ref": "Conversation" },
+      "description": "Persistent Nancy conversation threads."
+    },
+    "/users/{userId}/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "ChatMessage" },
+      "description": "Messages belonging to a specific user conversation."
+    },
+    "/users/{userId}/memories/{memoryId}": {
+      "schema": { "$ref": "MemoryEntry" },
+      "description": "User-scoped long-term memories."
+    },
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": { "$ref": "AutomationTask" },
+      "description": "User automation tasks and approval-gated workflows."
+    },
+    "/users/{userId}/lessons/{lessonId}": {
+      "schema": { "$ref": "ClassroomLesson" },
+      "description": "Saved Classroom lessons and assessment scores."
+    },
+    "/users/{userId}/creative_jobs/{jobId}": {
+      "schema": { "$ref": "CreativeJob" },
+      "description": "Create Studio and Content Planner jobs."
+    },
+    "/users/{userId}/devices/{deviceId}": {
+      "schema": { "$ref": "ConnectedDevice" },
+      "description": "Smart-home and hardware device registrations."
+    },
+    "/users/{userId}/audit_logs/{logId}": {
+      "schema": { "$ref": "AuditLog" },
+      "description": "Immutable tool execution history."
+    }
+  }
+}

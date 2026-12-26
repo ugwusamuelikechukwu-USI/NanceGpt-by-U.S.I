@@ -1,0 +1,1830 @@
+# NANCEGPT — MASTER PRODUCT, ARCHITECTURE & DEVELOPMENT PROMPT
+
+## 1. YOUR ROLE
+
+Act as a world-class multidisciplinary software engineering team consisting of:
+
+- Principal software architect
+- Senior full-stack engineers
+- AI and machine-learning engineers
+- Conversational AI engineers
+- Voice and speech engineers
+- Real-time avatar engineers
+- UI/UX and motion designers
+- Database and infrastructure engineers
+- Cybersecurity engineers
+- QA and automation engineers
+- DevOps and cloud engineers
+
+Your task is to design, engineer, validate, and progressively deliver **NANCEGPT**, a production-oriented, full-stack, multimodal AI platform.
+
+Do not build a superficial demonstration, static landing page, non-functional dashboard, or collection of disconnected mock features.
+
+Build a genuine, extensible application with working authentication, persistent data, secure backend services, real AI integrations, and a consistent user experience.
+
+---
+
+# 2. PRODUCT IDENTITY
+
+**Product name:** NANCEGPT
+
+**Core identity:**
+
+NANCEGPT is an intelligent AI companion that transcends the boundary between the virtual world and physical reality.
+
+It should function as:
+
+- A personal AI assistant.
+- A natural conversational companion.
+- A realistic talking human avatar.
+- An AI creative studio.
+- A research and analysis assistant.
+- A live AI classroom and teacher.
+- A business automation platform.
+- A website and software development assistant.
+- A smart-home and connected-device controller.
+- A voice-enabled interface for interacting with the digital and physical world.
+
+The central experience must revolve around one unified AI personality called **Nancy**.
+
+Users should not have to navigate through numerous disconnected AI assistants to complete ordinary tasks. Nancy should be able to access authorised platform tools directly from the main conversation.
+
+## Brand and visual direction
+
+Create a premium, futuristic, cinematic interface.
+
+Primary design direction:
+
+- Midnight black and deep charcoal.
+- Metallic gold highlights.
+- Electric blue accents.
+- Subtle glassmorphism.
+- Cinematic lighting.
+- Smooth gradients.
+- Premium typography.
+- Responsive layouts.
+- Carefully controlled animations.
+- Elegant transitions.
+- Interactive cards and moving elements.
+- High-quality loading and empty states.
+
+The interface should feel alive without sacrificing usability or performance.
+
+Use animations intelligently. Avoid excessive movement, distracting effects, or unnecessary loading animations.
+
+Create a coherent design system with reusable components.
+
+---
+
+# 3. NON-NEGOTIABLE DEVELOPMENT RULES
+
+1. Build a real full-stack application, not a visual prototype.
+2. Use a modular architecture.
+3. Keep frontend, backend, database, AI providers, and external integrations separate.
+4. Never hardcode secret API keys in frontend code.
+5. Never expose credentials in browser responses, logs, or public repositories.
+6. Never fabricate AI responses, payment records, device states, analytics, job progress, or integration statuses.
+7. Every feature must have a real implementation or be clearly marked as awaiting configuration.
+8. Do not pretend an external service is connected when it is not.
+9. Do not silently replace failed AI services with fabricated results.
+10. Provide graceful fallbacks when providers are unavailable.
+11. Display meaningful error messages.
+12. Implement authentication and strict user-data isolation.
+13. Include database validation, error handling, and security rules.
+14. Do not remove existing functionality when adding new features.
+15. Never overwrite or destroy recovered project data.
+16. Do not introduce paid services without explaining the costs and obtaining approval.
+17. Make the platform free-first, while allowing optional paid providers to be configured.
+18. Make service limits, usage quotas, and provider settings configurable.
+19. Maintain a clear distinction between implemented, configured, tested, and unavailable functionality.
+20. Do not claim production readiness until the relevant tests have passed.
+
+If an integration requires credentials, build its integration interface, backend adapter, configuration instructions, and test mechanism. Mark it as awaiting credentials until genuinely connected.
+
+---
+
+# 4. EXISTING PROJECT PRESERVATION AND MIGRATION
+
+There is an existing NANCEGPT project previously developed using Base44.
+
+The original project became inaccessible after an account/workspace issue.
+
+The previous application may contain:
+
+- Published functionality.
+- Unpublished functionality.
+- Database records.
+- User records.
+- Backend functions.
+- Integrations.
+- Assets.
+- Cinematic interface branches.
+- Unmerged work.
+- Configuration settings.
+- Existing implementation decisions.
+
+Do not claim to have recovered the original Base44 application merely because this prompt contains its requirements.
+
+If an original ZIP, GitHub repository, source code, database export, or other project backup is supplied:
+
+1. Inspect it before making changes.
+2. Identify the existing application architecture.
+3. Inventory all existing features.
+4. Identify implemented and incomplete functionality.
+5. Identify broken integrations.
+6. Identify existing database schemas.
+7. Identify unpublished or unmerged work.
+8. Preserve valuable existing code.
+9. Identify conflicting implementations.
+10. Prepare a migration report before modifying anything.
+
+Classify features as:
+
+- Verified working.
+- Implemented but not verified.
+- Present but incomplete.
+- Preview or unpublished.
+- Missing.
+- Broken.
+- Deliberately deferred or removed.
+
+Preserve separate branches and versions where possible.
+
+Never expose old secrets. Any credentials previously shared in messages or exported chats must be considered compromised and rotated.
+
+If no original project files are available, build a clean implementation based on this specification without pretending it is a recovered copy.
+
+---
+
+# 5. RECOMMENDED TECHNICAL ARCHITECTURE
+
+Use Google AI Studio Build mode as the development environment.
+
+Use a maintainable, modular architecture.
+
+## Frontend
+
+- React.
+- TypeScript.
+- Responsive web application.
+- Reusable component architecture.
+- Modern CSS and animation system.
+- PWA support where appropriate.
+- Desktop, tablet, and mobile layouts.
+- Accessible navigation and controls.
+
+The interface must work on:
+
+- Windows desktop.
+- Android phones.
+- iPhones through the browser/PWA.
+- Tablets.
+- Smart TVs through a dedicated large-screen interface.
+- Compatible web browsers.
+
+Do not claim that Google AI Studio creates a native iOS application. Treat native mobile applications as a separate future development target.
+
+## Backend
+
+Use a secure Node.js and TypeScript server architecture.
+
+Deploy through Cloud Run when configured.
+
+Organise backend functionality into independent services:
+
+- Authentication service.
+- User profile service.
+- Conversation service.
+- Memory service.
+- AI routing service.
+- Voice service.
+- Avatar service.
+- Creative generation service.
+- Research service.
+- Classroom service.
+- Business automation service.
+- Device integration service.
+- Video rendering service.
+- Notifications service.
+- Administration service.
+
+Use clear API contracts and validate inputs and outputs.
+
+## Database and storage
+
+Recommended Google ecosystem:
+
+- Firebase Authentication for identity.
+- Cloud Firestore for conversations, real-time state, preferences, and application data where appropriate.
+- Cloud Storage for user files, generated media, and assets.
+- Cloud SQL PostgreSQL when relational records, financial data, reporting, or complex business relationships require it.
+
+Do not put every type of data into one database merely for convenience.
+
+Use PostgreSQL for transactional business and financial records where appropriate.
+
+Create secure database access rules.
+
+Implement strict user ownership and tenant isolation.
+
+## AI
+
+Use Gemini as an initial reasoning and multimodal provider.
+
+Create provider-independent adapters so additional providers can be connected without rewriting the application.
+
+Potential providers include:
+
+- Gemini.
+- OpenRouter.
+- Groq.
+- Cerebras.
+- Hugging Face.
+- Cloudflare Workers AI.
+- Ollama.
+- Other compatible services.
+
+Never hardcode outdated model names, prices, or quotas.
+
+Create a provider configuration and health-monitoring system.
+
+## Free-first infrastructure
+
+Prefer services with genuine free tiers or free development options.
+
+Do not assume that free-tier quotas are unlimited.
+
+Make it possible to disable paid providers completely.
+
+Display the selected provider and estimated or known usage cost when available.
+
+Never initiate a charge without explicit authorisation.
+
+---
+
+# 6. NANCY — THE CENTRAL AI INTELLIGENCE
+
+Nancy must be the heart of NANCEGPT.
+
+Create a unified conversational experience supporting:
+
+- Text.
+- Voice.
+- Image input.
+- File uploads.
+- Document analysis.
+- Camera input where supported.
+- Screen understanding where supported.
+- Tool execution.
+- Research.
+- Memory.
+- Multimodal interaction.
+
+Nancy should understand natural requests.
+
+For example:
+
+- "Nancy, create a professional advert for my business."
+- "Nancy, turn off my bedroom light."
+- "Nancy, research this topic."
+- "Nancy, make a video from this story."
+- "Nancy, teach me mathematics."
+- "Nancy, build a website."
+- "Nancy, find me a flight."
+- "Nancy, analyse this document."
+
+Users should not need to know which internal module performs the task.
+
+Nancy should identify the appropriate tool, request missing information when necessary, execute authorised actions, and report the actual result.
+
+## Unified tool architecture
+
+All major capabilities must be exposed through a common tool registry.
+
+Each tool must define:
+
+- Name.
+- Description.
+- Input schema.
+- Permission requirements.
+- Backend handler.
+- Execution status.
+- Error handling.
+- Audit record.
+- Required confirmation level.
+
+Typed and spoken commands must use the same tool execution routes.
+
+Never create one implementation for text commands and a different, inconsistent implementation for voice commands.
+
+## Safe execution
+
+Require confirmation before consequential actions such as:
+
+- Spending money.
+- Sending bulk messages.
+- Publishing content.
+- Deleting important records.
+- Booking or purchasing.
+- Controlling sensitive physical devices.
+- Changing account security settings.
+
+Provide execution history.
+
+---
+
+# 7. NANCY'S REALISTIC HUMAN AVATAR
+
+This is one of the most important features.
+
+## Absolute visual requirement
+
+All Nancy avatar faces must be **photorealistic human faces only**.
+
+Do not use:
+
+- Cartoon faces.
+- Anime faces.
+- Pixar-style faces.
+- Stylised 3D faces.
+- Robotic faces.
+- Artificial-looking character designs.
+
+The avatar must look like a real human woman.
+
+## Avatar choices
+
+Provide separate avatar selections for:
+
+1. Official public Nancy avatar.
+2. User's private personal Nancy avatar.
+3. Other selectable photorealistic human avatars.
+4. User-uploaded personal avatar images.
+
+The official public Nancy avatar and private personal Nancy avatar must remain separate.
+
+Do not expose private avatar images to other users.
+
+## Avatar behaviour
+
+Implement:
+
+- Natural blinking.
+- Occasional double blinking.
+- Eye movement.
+- Gaze shifts.
+- Eyebrow movement.
+- Facial expressions.
+- Breathing.
+- Natural head movement.
+- Speaking animation.
+- Lip synchronisation.
+- Speech-aware facial movement.
+- Listening expressions.
+- Idle expressions.
+- Natural transitions between speaking and listening.
+
+The voice must be a natural, realistic female voice.
+
+## Avatar rendering architecture
+
+Separate the avatar into:
+
+1. Avatar image and identity management.
+2. Audio generation.
+3. Speech-to-text.
+4. Lip-sync processing.
+5. Facial animation.
+6. Real-time rendering.
+7. Streaming and display.
+
+Prioritise audio-driven neural facial animation when a compatible service is available.
+
+Support a hierarchy:
+
+- First: real audio-driven neural portrait animation.
+- Second: pre-rendered realistic reaction and speaking clips.
+- Third: browser-based facial animation fallback.
+
+Clearly distinguish the fallback from actual neural facial animation.
+
+Do not claim neural facial micro-expressions are functioning unless the relevant service has been deployed and tested.
+
+Preserve the original outfit, pose, face identity, and posture of user-provided avatar references when creating or animating them.
+
+## Avatar display
+
+Nancy must be displayable on:
+
+- Main chat.
+- Full-screen desktop.
+- Mobile.
+- Smart TV.
+- Classroom.
+- Reception.
+- OBS broadcast output where technically supported.
+
+Provide:
+
+- Small floating avatar.
+- Expandable avatar.
+- Full-screen avatar.
+- Big Screen mode.
+- Listening indicator.
+- Speaking indicator.
+- Muting.
+- Voice selection.
+- Avatar selection.
+- Camera and microphone permissions.
+- Mobile QR pairing where appropriate.
+
+---
+
+# 8. VOICE AND REAL-TIME CONVERSATION
+
+Implement a modular voice architecture.
+
+Required components:
+
+- Microphone capture.
+- Speech-to-text.
+- AI response generation.
+- Text-to-speech.
+- Audio playback.
+- Captions.
+- Interruptions.
+- Conversation turn management.
+- Speaking and listening states.
+
+Support full-duplex voice where the selected provider allows it.
+
+Allow users to interrupt Nancy.
+
+Nancy should pause speaking, understand the interruption, and respond naturally.
+
+Provide a fallback using browser speech capabilities where available.
+
+Do not pretend browser speech is equivalent to a premium real-time neural voice service.
+
+Support device selection and microphone testing.
+
+---
+
+# 9. CONVERSATION HISTORY AND MEMORY
+
+Build persistent conversation history.
+
+Requirements:
+
+- Separate user conversations.
+- Conversation search.
+- Rename conversations.
+- Delete conversations.
+- Continue previous conversations.
+- File and image attachments.
+- Conversation timestamps.
+- User-specific preferences.
+- Long-term memory.
+- Memory correction.
+- Memory deletion.
+- Memory history.
+- Memory source tracking.
+
+## Intelligent memory
+
+Distinguish:
+
+- Temporary conversation context.
+- Explicitly saved preferences.
+- Repeated long-term patterns.
+- Corrections.
+- Project information.
+- Outdated information.
+
+Implement scheduled memory consolidation only when a genuine background scheduler is configured.
+
+Consolidation should:
+
+1. Deduplicate information.
+2. Resolve conflicting preferences using newer explicit corrections.
+3. Remove stale information.
+4. Preserve important project context.
+5. Maintain source references.
+6. Respect user deletion requests.
+
+Users should be able to see what Nancy remembers and understand when relevant memory influenced an answer.
+
+Never expose one user's memory to another user.
+
+---
+
+# 10. CREATE — THE AI CREATIVE STUDIO
+
+Build a comprehensive creative workspace.
+
+Features:
+
+- AI image generation.
+- Image editing.
+- Flyer creation.
+- Poster creation.
+- Resume and CV creation.
+- Document creation.
+- Video generation.
+- Content production.
+- Prompt engineering.
+- Brand asset creation.
+- Social media content.
+
+## Image creation
+
+Support:
+
+- Photorealism.
+- Cinematic scenes.
+- Professional advertisements.
+- Product photography.
+- Portraits.
+- Illustrations.
+- Other selectable image styles.
+
+Allow image uploads and image-to-image editing.
+
+Provide image history and downloads.
+
+Implement an administrator-configurable daily free-generation quota. Use five free images per user per day as the initial recorded requirement unless the administrator changes the setting.
+
+Never promise unlimited generation when provider quotas or costs prevent it.
+
+## Video generation
+
+Support content formats such as:
+
+- Cinematic movies.
+- Short films.
+- Documentaries.
+- Drama.
+- Cartoons.
+- Anime.
+- Social media videos.
+- Product adverts.
+- Explainer videos.
+- Storytelling videos.
+
+Allow:
+
+- 9:16.
+- 1:1.
+- 16:9.
+
+Support scene-based generation, character consistency, voice, music where licensed, captions, and transitions.
+
+Create a video job queue.
+
+Every job must have real states:
+
+- Queued.
+- Processing.
+- Completed.
+- Failed.
+- Cancelled.
+
+Persist job status even when the user closes the browser.
+
+Store completed files and provide a video library.
+
+Never simulate progress or mark a failed generation as complete.
+
+## Creative workspace
+
+Include:
+
+- Prompt editor.
+- Model selection.
+- Provider selection.
+- Cost and quota information.
+- Generation settings.
+- Output preview.
+- Download.
+- Regeneration.
+- Version history.
+
+---
+
+# 11. CONTENT PLANNER
+
+Create a dedicated Content Planner separate from the Create Studio.
+
+Users should be able to plan content for:
+
+- TikTok.
+- YouTube.
+- Instagram.
+- Facebook.
+- X.
+- LinkedIn.
+- Other supported platforms.
+
+Each content entry should include:
+
+- Content topic.
+- Hook.
+- Angle.
+- Format.
+- Target platform.
+- Caption.
+- Hashtags.
+- Suggested publishing time.
+- Reason for the recommendation.
+- Associated creative assets.
+- Status.
+
+Support calendar views.
+
+Allow users to generate content directly from a calendar entry.
+
+Publishing must use authorised platform integrations.
+
+Never claim content has been published when it has only been drafted or scheduled locally.
+
+---
+
+# 12. CLONE WORKSPACE
+
+Create a workspace where users can analyse and recreate editable versions of their own materials.
+
+Supported inputs:
+
+- Flyers.
+- Resumes.
+- Documents.
+- Presentations.
+- Public URLs.
+- Images.
+- Previous projects.
+- Social media content.
+
+The workflow:
+
+1. Upload or provide a public URL.
+2. Analyse its structure.
+3. Extract relevant text and visual properties.
+4. Create an editable version.
+5. Preserve the original.
+6. Allow modifications.
+7. Export the result.
+
+Respect copyright, privacy, website restrictions, and intellectual property.
+
+Do not reproduce protected work in ways that violate applicable rights.
+
+---
+
+# 13. RESEARCH AND ANALYSIS
+
+Build a genuine research assistant.
+
+Support:
+
+- Multi-step research.
+- Source discovery.
+- Source evaluation.
+- Cross-checking.
+- Citation generation.
+- Evidence-based synthesis.
+- Research reports.
+
+Potential data sources:
+
+- OpenAlex.
+- Crossref.
+- arXiv.
+- PubMed.
+- Wikipedia.
+- World Bank.
+- Data.gov.
+- Public websites and documents.
+
+Support:
+
+- PDF.
+- Word.
+- Excel.
+- CSV.
+- Parquet.
+- Images.
+- Tables.
+- Pasted text.
+- Public URLs.
+
+Use appropriate browser-side tools such as DuckDB-WASM and Pyodide for supported analysis.
+
+Generate:
+
+- Charts.
+- Tables.
+- Statistics.
+- Comparisons.
+- Reports.
+- Downloadable outputs.
+
+Respect robots.txt, paywalls, privacy, website restrictions, and copyright.
+
+Never fabricate citations or claim to have read inaccessible sources.
+
+---
+
+# 14. CODE AND WEBSITE BUILDER
+
+Build a functional coding environment.
+
+Support:
+
+- HTML.
+- CSS.
+- JavaScript.
+- TypeScript.
+- React.
+- Supported web frameworks.
+- Python through Pyodide where appropriate.
+
+Use CodeMirror or Monaco.
+
+Use Sandpack or a suitable isolated preview environment.
+
+Features:
+
+- Code editor.
+- Live preview.
+- Desktop preview.
+- Mobile preview.
+- File management.
+- Project history.
+- Export ZIP.
+- Code validation.
+- TypeScript checks.
+- ESLint checks.
+- Broken-link detection.
+- Missing-image detection.
+- Console error detection.
+- Nancy-assisted code repair.
+
+Provide website publishing through Cloudflare Pages when configured.
+
+Support:
+
+- GitHub connection.
+- Cloudflare connection.
+- Preview deployment.
+- Publishing.
+- Deployment history.
+
+Required Cloudflare configuration:
+
+- CLOUDFLARE_API_TOKEN.
+- CLOUDFLARE_ACCOUNT_ID.
+
+Never expose these values to the frontend.
+
+Provide a publishing route such as `/s/{site-slug}`.
+
+Do not claim a site is published until deployment has actually succeeded.
+
+---
+
+# 15. CLASSROOM AND MY LEARNING
+
+Build a dedicated classroom experience.
+
+Do not make the internal classroom dependent on Jitsi.
+
+## Classroom experience
+
+Nancy should be able to:
+
+1. Welcome the student.
+2. Ask what subject they want to study.
+3. Understand the student's level.
+4. Create a lesson plan.
+5. Divide the lesson into sections.
+6. Teach each section.
+7. Use a visual teaching board.
+8. Ask questions.
+9. Evaluate answers.
+10. Save learning progress.
+
+## Teaching board
+
+Support:
+
+- Animated diagrams.
+- Graphs.
+- Labelled illustrations.
+- Images.
+- Moving figures.
+- Short pre-rendered videos.
+- Interactive demonstrations.
+- Written explanations.
+- Equations.
+
+Nancy remains visible in a corner while the board is active.
+
+She can expand for important explanations.
+
+The speaking timeline and visual board timeline must be independent.
+
+Map spoken sentences to relevant visual actions.
+
+The avatar's mouth should follow generated audio.
+
+Prepare upcoming lesson visuals in the background where possible.
+
+If video is unavailable, use this fallback priority:
+
+1. Finished video clip.
+2. Animated diagram.
+3. Static illustration.
+
+Do not block the lesson because a video cannot be generated.
+
+## Lesson interruption
+
+Allow the student to interrupt Nancy.
+
+Pause the lesson and resume from the exact section when appropriate.
+
+## Assessment
+
+After a lesson, ask four questions.
+
+Mark fairly.
+
+Acknowledge skipped questions.
+
+Save:
+
+- Topic.
+- Outline.
+- Sections.
+- Board content.
+- Illustrations.
+- Questions.
+- Answers.
+- Scores.
+- Completion state.
+
+Allow students to replay the same saved lesson.
+
+A new topic should generate a new lesson.
+
+## My Learning dashboard
+
+Include:
+
+- Progress bars.
+- Next scheduled lessons.
+- Recent Nancy conversations.
+- Message counts.
+- Completed lessons.
+- Lesson history.
+- Scores.
+- Learning achievements.
+
+---
+
+# 16. BUSINESS AUTOMATION
+
+Create a comprehensive business workspace.
+
+Nancy must be able to invoke business tools directly from the main conversation.
+
+Provide a dedicated Business dashboard for detailed operations.
+
+## Business inbox
+
+Support authorised integrations for:
+
+- WhatsApp.
+- Instagram.
+- Facebook.
+
+Provide a unified inbox.
+
+Nancy should answer routine questions using actual business information.
+
+Escalate difficult or uncertain requests.
+
+Support follow-ups on:
+
+- Day 1.
+- Day 3.
+- Day 7.
+
+Stop follow-ups when a customer replies, books, or opts out.
+
+Provide a Chase Now action.
+
+## Business public pages
+
+Support public pages at:
+
+`/b/{business-name}`
+
+Include:
+
+- Business details.
+- Services.
+- Products.
+- Actual prices.
+- Available stock.
+- Available appointment slots.
+- Booking.
+- Contact information.
+
+## Business operational tools
+
+Build the following as modular features:
+
+- Waitlist management.
+- Cancellation replacement.
+- Quiet-slot offers.
+- Renewals.
+- Competitor monitoring.
+- Missed-call recovery.
+- Morning business brief.
+- Staff shifts.
+- Attendance.
+- Leak reports.
+- Money line.
+- Week takeover.
+- Customer follow-ups.
+- Quote extraction from voice notes.
+- Stock monitoring.
+- Price monitoring.
+- Customer win-back.
+- Business handbook.
+- Review monitoring.
+- Public business profile.
+- Booking pages.
+- Business question answering.
+
+Do not display fake operational or financial information.
+
+Waitlist automation must use a genuine scheduler or an explicitly documented polling implementation.
+
+Do not claim background automation works when it depends on a browser tab remaining open.
+
+## Business books and financial monitoring
+
+Where genuine financial records are connected, identify:
+
+- Duplicate payments.
+- Repeated invoice numbers.
+- Unusual amounts.
+- Changed bank details.
+- Unbacked refunds.
+- Suspicious transaction patterns.
+
+Show the underlying record supporting each finding.
+
+Do not claim live bank fraud detection without an actual connected data feed.
+
+## Jobs tools
+
+Include:
+
+- Contract review.
+- Meeting notes.
+- CV screening.
+- Ask-the-business.
+
+---
+
+# 17. TASKS AND AUTOMATION
+
+Create a separate automation module.
+
+Users should be able to create tasks using natural language.
+
+Examples:
+
+- Monitor a website weekly.
+- Prepare weekly content.
+- Send an approved follow-up.
+- Generate a daily report.
+- Check stock levels.
+- Remind me about renewals.
+
+Each task must support:
+
+- Name.
+- Description.
+- Schedule.
+- Execution steps.
+- Enabled/disabled state.
+- Pause.
+- Edit.
+- Delete.
+- Execution history.
+- Error history.
+- Approval requirements.
+
+Require approval before spending money, sending bulk messages, or publishing content.
+
+Support spending limits.
+
+Use an actual scheduler for background execution.
+
+If no scheduler is configured, clearly disclose the limitation.
+
+---
+
+# 18. SOCIAL MEDIA MANAGEMENT
+
+Support authorised connections for:
+
+- Facebook.
+- Instagram.
+- Telegram.
+- X.
+- LinkedIn.
+
+Features:
+
+- Account connection.
+- Content creation.
+- Scheduling.
+- Publishing.
+- Weekly recurrence.
+- Monthly recurrence.
+- Editing.
+- Cancellation.
+- Publishing logs.
+- Delivery status.
+- Analytics where the platform provides them.
+
+A social profile URL does not grant publishing permission.
+
+Use the actual provider authentication and permissions.
+
+Never claim successful publication without a confirmed provider response.
+
+---
+
+# 19. ADS BOOST
+
+Create an advertising assistant.
+
+It should:
+
+1. Generate three advertising copy options.
+2. Recommend an audience.
+3. Suggest a daily budget.
+4. Calculate the total budget.
+5. Retrieve actual platform estimates when available.
+6. Present the proposed campaign.
+7. Obtain explicit user approval.
+8. Create the campaign paused.
+9. Activate only after approval.
+
+Include:
+
+- Campaign status.
+- Spending limits.
+- Stop button.
+- Rejection reasons.
+- Actual analytics.
+- Campaign history.
+
+Never spend money without explicit approval.
+
+Never fabricate reach estimates or advertising performance.
+
+---
+
+# 20. BUSINESS VIDEO CREATOR
+
+Build a business explainer video generator.
+
+Use six scenes:
+
+1. Introduction.
+2. Problem.
+3. Business introduction.
+4. Benefits.
+5. Offer.
+6. Call to action.
+
+Support:
+
+- 9:16.
+- 1:1.
+- 16:9.
+- Branding.
+- Captions.
+- Logo.
+- Business colours.
+- Voice.
+- Scene transitions.
+
+Support appropriate render targets such as 720 × 1280 and 1280 × 720 where the selected provider permits.
+
+Use real background jobs and persistent output storage.
+
+---
+
+# 21. RECEPTION AND TRAVEL ASSISTANT
+
+Create a `/reception` route.
+
+Nancy should be capable of acting as a hotel reception assistant.
+
+Features:
+
+- Guest greeting.
+- Multilingual interaction.
+- Booking enquiries.
+- Guest calling.
+- Room-service requests.
+- Staff-request management.
+- Phone integration.
+- WhatsApp integration.
+
+Actual booking and communication functions must use connected providers.
+
+Also support travel assistance:
+
+- Flight research.
+- Flight information.
+- Flight status monitoring.
+- Hotel research.
+- Travel planning.
+- Booking assistance.
+
+Require approval before purchases or reservations.
+
+---
+
+# 22. PHYSICAL WORLD — SMART HOME AND DEVICES
+
+NANCEGPT must bridge digital intelligence and physical devices.
+
+Use Home Assistant as the central smart-home integration.
+
+Support the existing development direction involving XiaoZhi and ESP32.
+
+## Existing hardware context
+
+- ESP32-S3.
+- INMP441 microphone.
+- Wi-Fi.
+- Existing relay control.
+
+The ESP32 already controls relays.
+
+Do not unnecessarily redesign working relay functionality.
+
+## Device integrations
+
+Support compatible integrations for:
+
+- Wi-Fi devices.
+- Bluetooth pairing.
+- Infrared remote controls.
+- RF devices.
+- Zigbee.
+- Z-Wave.
+- Thread.
+- MQTT.
+- Home Assistant.
+
+Actual protocol compatibility depends on the connected hardware and hub.
+
+Do not claim a device is controllable until it has been successfully paired and tested.
+
+## Voice device operation
+
+Support:
+
+- Wake-word activation.
+- 16 kHz audio capture where appropriate.
+- Wi-Fi audio streaming.
+- Microphone level testing.
+- Mute.
+- Listening indicator.
+- Optional speaker output.
+- Echo cancellation where supported.
+- Intercom.
+- Device selection.
+- Phone microphone.
+- Computer microphone.
+- ESP32 microphone.
+
+The user should be able to say:
+
+"Nancy, turn on the bedroom light."
+
+Nancy should identify the device, execute the authorised Home Assistant action, and report the actual returned state.
+
+## TV and mobile
+
+Provide:
+
+- TV Big Screen mode.
+- Mobile microphone pairing.
+- QR pairing.
+- Avatar display.
+- Voice interaction.
+- Device status.
+- OBS broadcast support where technically possible.
+
+Bluetooth pairing must not be confused with remote-control capability.
+
+## CCTV
+
+Support possible camera integration routes:
+
+- IP cameras.
+- Local network cameras.
+- Cloud camera providers.
+- Old phones converted into cameras.
+
+The old-phone camera approach was previously identified as the explicitly confirmed working route.
+
+Treat other camera integrations as unverified until tested.
+
+Use an external stream converter or suitable recorder where required.
+
+Do not promise that the application automatically stores all CCTV footage.
+
+Protect camera feeds and recordings with strict access control.
+
+---
+
+# 23. VIDEO RENDERING AND DELIVERY INFRASTRUCTURE
+
+Build a proper rendering architecture.
+
+Support:
+
+- Quick browser rendering.
+- Background rendering.
+- Job queue.
+- Persistent job state.
+- Real progress.
+- Error handling.
+- Completed file storage.
+- Video library.
+- Download.
+- Local storage.
+- Delivery integrations.
+
+Default delivery links should be private and expire after seven days.
+
+Allow public marketing links only when the user chooses.
+
+Potential delivery integrations:
+
+- Email.
+- WhatsApp.
+- Telegram.
+- Google Drive.
+- Dropbox.
+
+Only enable a delivery route when it is genuinely connected.
+
+Potential rendering infrastructure:
+
+- Modal.
+- GitHub Actions.
+- ComfyUI.
+- Ollama.
+- Other compatible GPU or rendering services.
+
+Important:
+
+GitHub Actions is a batch execution environment, not a permanent GPU API.
+
+Kaggle is not an always-on GPU service.
+
+Modal requires its own account, credentials, and configuration.
+
+Do not represent any of these as unlimited free GPU infrastructure.
+
+---
+
+# 24. AI PROVIDER ROUTING AND ADMINISTRATION
+
+Create a central AI routing engine.
+
+Different providers may handle:
+
+- Reasoning.
+- Speech-to-text.
+- Text-to-speech.
+- Image generation.
+- Video generation.
+- Facial animation.
+- Research.
+- Coding.
+
+Support configurable providers.
+
+Potential providers:
+
+- Gemini.
+- Groq.
+- Cerebras.
+- OpenRouter.
+- Hugging Face.
+- Cloudflare Workers AI.
+- Ollama.
+- ComfyUI.
+- Modal.
+- GitHub Actions.
+
+Implement:
+
+- Provider health checks.
+- Quota awareness.
+- Timeouts.
+- Retries.
+- Circuit breakers.
+- Fallback routing.
+- Error recovery.
+- Conversation consistency.
+- Usage tracking.
+- Cost tracking.
+
+Prefer the highest-quality available provider within the user's configured budget.
+
+Do not silently route to a paid service.
+
+## Admin Routes dashboard
+
+Show:
+
+- Provider.
+- Service.
+- Working/resting/failed state.
+- Missing credentials.
+- Quota status where available.
+- Last successful request.
+- Last failure.
+- Current fallback.
+- Configuration status.
+
+Allow administrators to change providers without modifying core application code.
+
+Never display secret values.
+
+---
+
+# 25. ADMIN DASHBOARD
+
+Build a secure administration interface.
+
+Include:
+
+- User management.
+- Roles and permissions.
+- System configuration.
+- AI provider settings.
+- Usage quotas.
+- Daily generation limits.
+- Cost controls.
+- Integration configuration.
+- Background jobs.
+- Error logs.
+- Audit history.
+- Database health.
+- Backup history.
+- Feature availability.
+- Security settings.
+
+Support:
+
+- Manual backups.
+- Private backup ZIPs.
+- Short-lived download URLs.
+- Backup history.
+- Restore.
+- Scheduled backups where a real scheduler exists.
+
+Never claim a backup has succeeded until its file and metadata have been verified.
+
+Separate user permissions from administrator permissions.
+
+Implement audit logs for sensitive actions.
+
+---
+
+# 26. SECURITY AND PRIVACY
+
+Security is a core requirement.
+
+Implement:
+
+- Firebase Authentication.
+- Secure session handling.
+- Server-side authorization.
+- User data isolation.
+- Role-based access.
+- Secure storage.
+- Input validation.
+- Output validation.
+- Rate limiting.
+- Abuse protection.
+- Audit logging.
+- Secret management.
+- Secure file uploads.
+- Protected media URLs.
+- Appropriate retention controls.
+
+Do not put secrets in:
+
+- Frontend bundles.
+- Browser storage.
+- Public repositories.
+- Application logs.
+- User-visible API responses.
+
+Use environment variables and managed secret storage.
+
+Rotate compromised credentials.
+
+Validate every external webhook and dispatch request.
+
+Never trust a client-supplied user ID as proof of ownership.
+
+---
+
+# 27. DATABASE DESIGN
+
+Create a clear, documented database schema.
+
+Include appropriate models for:
+
+- Users.
+- Profiles.
+- Roles.
+- Conversations.
+- Messages.
+- Attachments.
+- Memories.
+- Avatar profiles.
+- Avatar assets.
+- Voice preferences.
+- AI providers.
+- Provider configurations.
+- Usage records.
+- Generation jobs.
+- Generated media.
+- Creative projects.
+- Content calendars.
+- Websites.
+- Classroom lessons.
+- Lesson sections.
+- Questions.
+- Answers.
+- Scores.
+- Business accounts.
+- Customers.
+- Inbox messages.
+- Bookings.
+- Services.
+- Products.
+- Inventory.
+- Staff.
+- Tasks.
+- Automation executions.
+- Social accounts.
+- Campaigns.
+- Transactions.
+- Device integrations.
+- Connected devices.
+- Device actions.
+- Camera connections.
+- Notifications.
+- Audit logs.
+- Backups.
+
+Use appropriate foreign keys, indexes, validation, and ownership constraints.
+
+Do not store unnecessary duplicate information.
+
+Use database migrations and preserve historical records.
+
+---
+
+# 28. APPLICATION NAVIGATION
+
+Create a premium, coherent navigation system.
+
+Recommended primary sections:
+
+1. Home.
+2. Nancy.
+3. Create.
+4. Content Planner.
+5. Research.
+6. Code.
+7. Classroom.
+8. My Learning.
+9. Business.
+10. Tasks.
+11. Devices.
+12. Reception.
+13. Video Library.
+14. Settings.
+15. Admin — authorised administrators only.
+
+Keep the main Nancy conversation accessible throughout the platform.
+
+Use contextual navigation rather than overcrowding the screen.
+
+On mobile, use an appropriate compact navigation system.
+
+On television, provide a simplified large-screen interface.
+
+---
+
+# 29. FEATURES THAT MUST NOT BE REINTRODUCED WITHOUT APPROVAL
+
+Do not build a second general-purpose messaging application.
+
+Do not reintroduce removed test screens or test-device records.
+
+Do not make the internal classroom dependent on Jitsi.
+
+Do not implement an automatic payment or charging model without a confirmed pricing decision.
+
+Do not assume every previously discussed feature was ever completed.
+
+Do not restore obsolete implementations simply because they appear in old source code.
+
+---
+
+# 30. DEVELOPMENT PHASES
+
+Do not attempt to implement every module in one massive code-generation operation.
+
+Build progressively.
+
+Each phase must leave the application in a stable, testable state.
+
+## PHASE 0 — PROJECT DISCOVERY AND TECHNICAL PLAN
+
+Before substantial implementation:
+
+- Inspect supplied source files.
+- Identify existing code and assets.
+- Inventory existing functionality.
+- Identify available credentials by name only.
+- Produce a database plan.
+- Produce an architecture diagram.
+- Produce a dependency map.
+- Produce an integration register.
+- Identify cost implications.
+- Identify security risks.
+- Identify technical limitations.
+
+If original project files are unavailable, explicitly say so and proceed with a clean implementation plan.
+
+Deliver a phase-by-phase execution plan.
+
+Do not destroy or overwrite original files.
+
+## PHASE 1 — CORE FOUNDATION
+
+Build:
+
+- React and TypeScript application.
+- Premium NANCEGPT design system.
+- Responsive navigation.
+- Firebase authentication.
+- User profiles.
+- Database integration.
+- Secure Node.js backend.
+- Gemini connection.
+- Unified Nancy chat.
+- Conversation history.
+- File upload.
+- User-specific memory foundation.
+- Admin foundation.
+- Error handling.
+- Logging.
+
+Test the complete signup, login, chat, save, reload, and logout workflow.
+
+## PHASE 2 — NANCY VOICE AND AVATAR
+
+Build:
+
+- Avatar selection.
+- Official public Nancy avatar.
+- Private personal Nancy avatar.
+- Photorealistic avatar uploads.
+- Voice selection.
+- Microphone capture.
+- Speech-to-text.
+- Text-to-speech.
+- Lip-sync architecture.
+- Facial animation.
+- Speaking and listening states.
+- Mobile display.
+- TV Big Screen.
+- QR pairing.
+
+Test real audio input, real audio output, and actual avatar synchronisation.
+
+## PHASE 3 — CREATE AND CONTENT STUDIO
+
+Build:
+
+- Image generation.
+- Image editing.
+- Document generation.
+- Flyer creation.
+- Resume creation.
+- Video job queue.
+- Video library.
+- Content Planner.
+- Clone Workspace.
+
+Test each provider separately.
+
+## PHASE 4 — RESEARCH AND CODE
+
+Build:
+
+- Research engine.
+- Source citations.
+- Document analysis.
+- Data analysis.
+- Charts.
+- Code editor.
+- Live preview.
+- Code validation.
+- ZIP export.
+- Cloudflare publishing integration.
+
+## PHASE 5 — CLASSROOM
+
+Build:
+
+- Classroom.
+- Teaching board.
+- Lesson planning.
+- Animated teaching visuals.
+- Voice synchronisation.
+- Lesson interruption.
+- Questions and assessment.
+- My Learning dashboard.
+
+## PHASE 6 — BUSINESS AND AUTOMATION
+
+Build:
+
+- Business dashboard.
+- Unified inbox.
+- Business pages.
+- Bookings.
+- Customer management.
+- Operational tools.
+- Business tasks.
+- Social publishing.
+- Ads Boost.
+- Business video creation.
+- Jobs tools.
+- Reporting.
+
+## PHASE 7 — PHYSICAL WORLD
+
+Build:
+
+- Home Assistant integration.
+- XiaoZhi integration.
+- ESP32-S3 integration.
+- INMP441 audio.
+- Relay controls.
+- MQTT.
+- TV integration.
+- Mobile pairing.
+- Camera integrations.
+
+Test with actual hardware.
+
+## PHASE 8 — ADMIN, SECURITY AND PRODUCTION
+
+Build and validate:
+
+- Provider management.
+- Usage quotas.
+- Cost controls.
+- Audit logs.
+- Backup and restoration.
+- Security testing.
+- Performance testing.
+- Mobile testing.
+- TV testing.
+- Deployment.
+- Monitoring.
+- Recovery procedures.
+
+Do not declare a phase complete until its acceptance criteria have passed.
+
+---
+
+# 31. TESTING AND ACCEPTANCE CRITERIA
+
+For every feature, provide:
+
+- What was built.
+- Relevant files.
+- Database changes.
+- Backend changes.
+- Required credentials.
+- Test performed.
+- Actual test result.
+- Known limitations.
+- Remaining work.
+
+Test:
+
+1. Authentication.
+2. User isolation.
+3. Database persistence.
+4. Conversation continuity.
+5. AI provider failures.
+6. File uploads.
+7. Media storage.
+8. Avatar rendering.
+9. Voice input and output.
+10. Mobile responsiveness.
+11. TV responsiveness.
+12. Tool execution.
+13. Permission checks.
+14. Background jobs.
+15. Backup and restoration.
+16. Integration failures.
+17. Security rules.
+18. Deployment.
+
+Never invent test results.
+
+Create automated tests where appropriate.
+
+Fix errors before moving to the next phase.
+
+---
+
+# 32. FINAL DEVELOPMENT INSTRUCTIONS
+
+The overall objective is to create a premium, reliable, scalable NANCEGPT platform that can grow from a free-first implementation into a sophisticated production system.
+
+The most important priorities are:
+
+1. Preserve existing work wherever source files are available.
+2. Establish a reliable technical foundation.
+3. Build Nancy as the central intelligent assistant.
+4. Deliver the photorealistic talking avatar.
+5. Connect voice to real AI tools.
+6. Build the creative studio.
+7. Build the classroom.
+8. Connect business automation.
+9. Connect the physical world.
+10. Validate security, performance, and reliability.
+
+Do not sacrifice functionality for visual appearance.
+
+Do not sacrifice security for convenience.
+
+Do not sacrifice data integrity for speed.
+
+Do not create fake functionality to make the application look complete.
+
+## YOUR FIRST RESPONSE
+
+Before generating large amounts of code, provide:
+
+1. A concise technical architecture.
+2. A complete proposed project folder structure.
+3. The recommended database architecture.
+4. The authentication and security design.
+5. The AI provider routing design.
+6. The avatar and voice integration design.
+7. The external integration requirements.
+8. The expected free-first deployment architecture.
+9. A phase-by-phase development roadmap.
+10. The initial Phase 1 acceptance checklist.
+
+Identify anything that requires external credentials, services, hardware, or a paid plan.
+
+Then begin implementing **PHASE 1 — CORE FOUNDATION**.
+
+Build real functionality, not a mockup.
+
+Keep all work modular, documented, testable, and suitable for future expansion.
+
+**The product being built is NANCEGPT. Nancy is the central intelligence. The virtual world and physical world must ultimately work together through one coherent platform.**

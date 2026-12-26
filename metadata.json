@@ -1,0 +1,6 @@
+{
+  "name": "NanceGPT",
+  "description": "Multimodal AI companion powered by Nancy — unified chat, voice, photorealistic avatar, creative studio, research, classroom, business automation, and smart-home control.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

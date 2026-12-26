@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<resources>
+    <string name="firestore_database_id" translatable="false">ai-studio-android-nancegpt-f04c5e77-cf86-4a01-8ba4-d5c29d7c02aa</string>
+    <string name="recaptcha_site_key" translatable="false">6LeUT1EuAAAAAKlqSo3Y7oBL6kevdJIB7fyLQXhn</string>
+</resources>
